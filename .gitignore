@@ -1,0 +1,31 @@
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local AI / agent tooling folders
+.agents/
+.claude/
+
+# Node / React frontend dependencies & build artifacts
+web-ui/node_modules/
+web-ui/dist/
+web-ui/.vite/
+npm-debug.log*
+yarn-error.log*
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

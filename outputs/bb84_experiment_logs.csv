@@ -1,0 +1,6 @@
+scenario,raw_qubits_N,p_eve,noisy_channel,sifted_key_len,check_bits_popped,final_key_len,qber_percent,security_verdict
+Ideal (No Eve),512,0.0,False,278,69,209,0.0,ACCEPT KEY (Channel Secure)
+Partial Eve (50%),512,0.5,False,272,68,204,17.65,ABORT & ALERT (Intrusion Detected!)
+Full Eve (100%),512,1.0,False,252,63,189,19.05,ABORT & ALERT (Intrusion Detected!)
+Noisy QPU (No Eve),512,0.0,True,262,65,197,3.08,ACCEPT KEY (Channel Secure)
+Noisy QPU + Full Eve,512,1.0,True,279,69,210,34.78,ABORT & ALERT (Intrusion Detected!)

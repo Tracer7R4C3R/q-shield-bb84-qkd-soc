@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #030712;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(6, 182, 212, 0.14), transparent 38%),
+    radial-gradient(circle at 85% 18%, rgba(139, 92, 246, 0.14), transparent 36%),
+    radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 42%),
+    linear-gradient(rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  background-attachment: fixed;
+  color: #f8fafc;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Sleek Custom Cyber Scrollbar (Global + Sticky Sidebar) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.35) rgba(15, 23, 42, 0.65);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.65);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.45), rgba(139, 92, 246, 0.45));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.75), rgba(139, 92, 246, 0.75));
+}
+
+/* Custom Glowing Neon Sliders */
+input[type="range"].neon-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 7px;
+  border-radius: 9999px;
+  background: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].neon-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 2px solid #030712;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"].neon-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].neon-cyan::-webkit-slider-thumb {
+  background: #22d3ee;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.9), 0 0 28px rgba(6, 182, 212, 0.5);
+}
+
+input[type="range"].neon-rose::-webkit-slider-thumb {
+  background: #fb7185;
+  box-shadow: 0 0 14px rgba(251, 113, 133, 0.9), 0 0 28px rgba(244, 63, 94, 0.55);
+}
+
+input[type="range"].neon-violet::-webkit-slider-thumb {
+  background: #a78bfa;
+  box-shadow: 0 0 14px rgba(167, 139, 250, 0.9), 0 0 28px rgba(139, 92, 246, 0.55);
+}
+
+input[type="range"].neon-amber::-webkit-slider-thumb {
+  background: #fbbf24;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.9), 0 0 28px rgba(245, 158, 11, 0.5);
+}
