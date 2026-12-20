@@ -65,7 +65,9 @@ import {
   Presentation,
 } from "lucide-react";
 
-const API_BASE = "http://127.0.0.1:8000/api";
+const API_BASE =
+  import.meta.env.VITE_API_BASE ||
+  `http://${window.location.hostname || "127.0.0.1"}:8000/api`;
 const BOOKMARK_STORAGE_KEY = "qshield_bb84_custom_bookmarks_v1";
 const PHOTON_OPTIONS = [128, 256, 512, 1024];
 
