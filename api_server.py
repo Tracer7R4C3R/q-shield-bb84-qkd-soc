@@ -5,6 +5,7 @@ Does not modify main.py or ./outputs/.
 Run with: uvicorn api_server:app --reload --port 8000
 """
 
+import os
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -25,13 +26,25 @@ from sifting_auditor import SHOR_PRESKILL_THRESHOLD, otp_xor, text_to_bits
 
 app = FastAPI(title="BB84 Quantum Key Distribution API", version="1.0.0")
 
-# Allow React dev server to call this API
+# Allow React dev server and deployed Vercel frontends to call this API
+default_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+env_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("CORS_ORIGINS", "").split(",")
+    if origin.strip()
+]
+allow_origins = list(dict.fromkeys(default_origins + env_origins))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=allow_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 
