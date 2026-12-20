@@ -98,7 +98,9 @@ Every photon is prepared in random conjugate bases—rectilinear ($Z$: $\vert 0 
 ## Python CLI (`main.py`) Quantum Plots & Circuits
 
 Running `python main.py` generates reproducible Qiskit circuit diagrams, QBER sweep curves, scenario comparison charts, and raw CSV experiment logs directly into `outputs/`:
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Tracer7R4C3R/q-shield-bb84-qkd-soc)
 
+> **Run in Codespaces Terminal:** `pip install -r requirements.txt && MPLBACKEND=Agg python main.py`
 ### BB84 Qiskit Quantum Circuits
 ![BB84 Qiskit Circuits](outputs/bb84_circuits.png)
 
