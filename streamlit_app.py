@@ -1,9 +1,6 @@
 import os
-os.environ.setdefault("OMP_NUM_THREADS", "1")
-os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
-os.environ.setdefault("MKL_NUM_THREADS", "1")
-import threading
-_AER_LOCK = threading.Lock()
+os.environ["ARROW_DEFAULT_MEMORY_POOL"] = "system"
+import os
 import math
 import os
 import numpy as np
@@ -11,8 +8,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 from qiskit import QuantumCircuit
-from qiskit_aer import AerSimulator
-from qiskit_aer.noise import NoiseModel, ReadoutError, depolarizing_error
+from qiskit.quantum_info import DensityMatrix, Operator
 
 st.set_page_config(
     page_title="Q-SHIELD // BB84 QKD SOC",
@@ -164,17 +160,9 @@ def binary_entropy(q: float) -> float:
     return -(q * math.log2(q) + (1.0 - q) * math.log2(1.0 - q))
 
 
-def build_qpu_noise_model(p_depol: float, p_ro: float) -> NoiseModel:
-    noise_model = NoiseModel()
-    if p_depol > 0:
-        noise_model.add_all_qubit_quantum_error(
-            depolarizing_error(p_depol, 1), ["x", "h", "id"]
-        )
-    if p_ro > 0:
-        noise_model.add_all_qubit_readout_error(
-            ReadoutError([[1.0 - p_ro, p_ro], [p_ro, 1.0 - p_ro]])
-        )
-    return noise_model
+_I_DM = np.eye(2, dtype=complex) / 2.0
+_X_OP = Operator.from_label("X")
+_H_OP = Operator.from_label("H")
 
 
 def prepare_and_measure_circuit(bit: int, prep_basis: int, meas_basis: int) -> QuantumCircuit:
@@ -192,15 +180,39 @@ def prepare_and_measure_circuit(bit: int, prep_basis: int, meas_basis: int) -> Q
 
 def ket_state_label(bit: int, basis: int) -> str:
     if basis == 0:
-        return "|0⟩ (Z)" if bit == 0 else "|1⟩ (Z)"
-    return "|+⟩ (X)" if bit == 0 else "|-⟩ (X)"
+        return "|0? (Z)" if bit == 0 else "|1? (Z)"
+    return "|+? (X)" if bit == 0 else "|-? (X)"
 
 
-@st.cache_resource
-def get_aer_simulator(noisy_qpu: bool, p_depol: float, p_ro: float) -> AerSimulator:
-    noise_model = build_qpu_noise_model(p_depol, p_ro) if noisy_qpu else None
-    opts = dict(max_parallel_threads=1, max_parallel_experiments=1, max_parallel_shots=1)
-    return AerSimulator(noise_model=noise_model, **opts) if noise_model else AerSimulator(**opts)
+def _simulate_photon_qiskit(
+    bit: int,
+    prep_basis: int,
+    meas_basis: int,
+    noisy_qpu: bool,
+    p_depol: float,
+    p_ro: float,
+    rng: np.random.Generator,
+) -> int:
+    rho = DensityMatrix.from_label("0")
+
+    def depol(dm: DensityMatrix) -> DensityMatrix:
+        if noisy_qpu and p_depol > 0.0:
+            return DensityMatrix((1.0 - p_depol) * dm.data + p_depol * _I_DM)
+        return dm
+
+    if bit == 1:
+        rho = depol(rho.evolve(_X_OP))
+    if prep_basis == 1:
+        rho = depol(rho.evolve(_H_OP))
+    rho = depol(rho)
+    if meas_basis == 1:
+        rho = depol(rho.evolve(_H_OP))
+
+    p1 = float(np.clip(np.real(rho.data[1, 1]), 0.0, 1.0))
+    if noisy_qpu and p_ro > 0.0:
+        p1 = p1 * (1.0 - p_ro) + (1.0 - p1) * p_ro
+    return int(rng.random() < p1)
+
 
 @st.cache_data(show_spinner=False)
 def run_bb84_session(
@@ -219,39 +231,27 @@ def run_bb84_session(
     eve_mask = rng.random(size=n_photons) < eve_prob
     eve_bases = rng.integers(0, 2, size=n_photons)
 
-    sim = get_aer_simulator(noisy_qpu, round(p_depol, 4), round(p_ro, 4))
-
     tx_bits = alice_bits.copy()
     tx_bases = alice_bases.copy()
-    eve_indices = np.where(eve_mask)[0]
+    for i in np.where(eve_mask)[0]:
+        tx_bits[i] = _simulate_photon_qiskit(
+            int(alice_bits[i]), int(alice_bases[i]), int(eve_bases[i]),
+            noisy_qpu, p_depol, p_ro, rng
+        )
+        tx_bases[i] = eve_bases[i]
 
-    if len(eve_indices) > 0:
-        eve_circuits = [
-            prepare_and_measure_circuit(
-                int(alice_bits[i]), int(alice_bases[i]), int(eve_bases[i])
-            )
-            for i in eve_indices
-        ]
-        with _AER_LOCK:
-            eve_res = sim.run(eve_circuits, shots=1, seed_simulator=seed).result()
-        for idx_pos, photon_idx in enumerate(eve_indices):
-            measured = int(next(iter(eve_res.get_counts(idx_pos).keys())))
-            tx_bits[photon_idx] = measured
-            tx_bases[photon_idx] = eve_bases[photon_idx]
-
-    bob_circuits = [
-        prepare_and_measure_circuit(int(tx_bits[i]), int(tx_bases[i]), int(bob_bases[i]))
-        for i in range(n_photons)
-    ]
-    with _AER_LOCK:
-        bob_res = sim.run(bob_circuits, shots=1, seed_simulator=seed + 101).result()
     bob_bits = np.array(
-        [int(next(iter(bob_res.get_counts(i).keys()))) for i in range(n_photons)],
+        [
+            _simulate_photon_qiskit(
+                int(tx_bits[i]), int(tx_bases[i]), int(bob_bases[i]),
+                noisy_qpu, p_depol, p_ro, rng
+            )
+            for i in range(n_photons)
+        ],
         dtype=int,
     )
 
-    sift_mask = alice_bases == bob_bases
-    sift_indices = np.where(sift_mask)[0]
+    sift_indices = np.where(alice_bases == bob_bases)[0]
     sifted_alice = alice_bits[sift_indices]
     sifted_bob = bob_bits[sift_indices]
 
@@ -275,7 +275,7 @@ def run_bb84_session(
     secure = qber_pct <= SHOR_PRESKILL_LIMIT
     margin_pct = SHOR_PRESKILL_LIMIT - qber_pct
 
-    basis_lbl = {0: "Z (+)", 1: "X (×)"}
+    basis_lbl = {0: "Z (+)", 1: "X (?)"}
     telemetry = []
     for i in range(min(12, n_photons)):
         sifted = bool(alice_bases[i] == bob_bases[i])
@@ -285,13 +285,13 @@ def run_bb84_session(
                 "Alice Bit": int(alice_bits[i]),
                 "Alice State": ket_state_label(int(alice_bits[i]), int(alice_bases[i])),
                 "Eve Intercept": "YES" if eve_mask[i] else "No",
-                "Eve Basis": basis_lbl[int(eve_bases[i])] if eve_mask[i] else "—",
+                "Eve Basis": basis_lbl[int(eve_bases[i])] if eve_mask[i] else "?",
                 "Bob Basis": basis_lbl[int(bob_bases[i])],
                 "Bob Bit": int(bob_bits[i]),
                 "Sifted": "Kept" if sifted else "Discarded",
                 "Audit Status": ("Match" if alice_bits[i] == bob_bits[i] else "ERROR")
                 if sifted
-                else "—",
+                else "?",
                 "_tx_bit": int(tx_bits[i]),
                 "_tx_basis": int(tx_bases[i]),
                 "_bob_basis": int(bob_bases[i]),
