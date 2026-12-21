@@ -447,7 +447,7 @@ st.markdown(
         <div>
             <div class="soc-title">Q-SHIELD // BB84 QKD SOC</div>
             <div class="soc-sub">
-                IBM Qiskit SDK v2.x · AerSimulator · Shor–Preskill 11.00% Intrusion Radar &amp; OTP Vault
+                IBM Qiskit SDK v2.x · DensityMatrix · Shor–Preskill 11.00% Intrusion Radar &amp; OTP Vault
                 &nbsp;|&nbsp; Kotla Sai Siddhardha (A86605223037) · Amity University Bengaluru · 1M1B
             </div>
         </div>
