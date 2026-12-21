@@ -1,3 +1,9 @@
+import os
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+import threading
+_AER_LOCK = threading.Lock()
 import math
 import os
 import numpy as np
@@ -190,6 +196,12 @@ def ket_state_label(bit: int, basis: int) -> str:
     return "|+⟩ (X)" if bit == 0 else "|-⟩ (X)"
 
 
+@st.cache_resource
+def get_aer_simulator(noisy_qpu: bool, p_depol: float, p_ro: float) -> AerSimulator:
+    noise_model = build_qpu_noise_model(p_depol, p_ro) if noisy_qpu else None
+    opts = dict(max_parallel_threads=1, max_parallel_experiments=1, max_parallel_shots=1)
+    return AerSimulator(noise_model=noise_model, **opts) if noise_model else AerSimulator(**opts)
+
 @st.cache_data(show_spinner=False)
 def run_bb84_session(
     n_photons: int,
@@ -207,8 +219,7 @@ def run_bb84_session(
     eve_mask = rng.random(size=n_photons) < eve_prob
     eve_bases = rng.integers(0, 2, size=n_photons)
 
-    noise_model = build_qpu_noise_model(p_depol, p_ro) if noisy_qpu else None
-    sim = AerSimulator(noise_model=noise_model) if noise_model else AerSimulator()
+    sim = get_aer_simulator(noisy_qpu, round(p_depol, 4), round(p_ro, 4))
 
     tx_bits = alice_bits.copy()
     tx_bases = alice_bases.copy()
@@ -221,7 +232,8 @@ def run_bb84_session(
             )
             for i in eve_indices
         ]
-        eve_res = sim.run(eve_circuits, shots=1, seed_simulator=seed).result()
+        with _AER_LOCK:
+            eve_res = sim.run(eve_circuits, shots=1, seed_simulator=seed).result()
         for idx_pos, photon_idx in enumerate(eve_indices):
             measured = int(next(iter(eve_res.get_counts(idx_pos).keys())))
             tx_bits[photon_idx] = measured
@@ -231,7 +243,8 @@ def run_bb84_session(
         prepare_and_measure_circuit(int(tx_bits[i]), int(tx_bases[i]), int(bob_bases[i]))
         for i in range(n_photons)
     ]
-    bob_res = sim.run(bob_circuits, shots=1, seed_simulator=seed + 101).result()
+    with _AER_LOCK:
+        bob_res = sim.run(bob_circuits, shots=1, seed_simulator=seed + 101).result()
     bob_bits = np.array(
         [int(next(iter(bob_res.get_counts(i).keys()))) for i in range(n_photons)],
         dtype=int,
@@ -589,7 +602,7 @@ with tab1:
 
     radar_col, ref_col = st.columns([1.35, 1.0])
     with radar_col:
-        st.plotly_chart(build_qber_radar_plotly(qber_pct), use_container_width=True)
+        st.plotly_chart(build_qber_radar_plotly(qber_pct), width="stretch")
 
     with ref_col:
         st.markdown("#### Threshold & Theory Benchmarks")
@@ -615,14 +628,14 @@ with tab1:
         st.markdown(ref_html, unsafe_allow_html=True)
 
     st.markdown("#### Live Session QBER Timeline")
-    st.plotly_chart(build_timeline_plotly(st.session_state.session_history), use_container_width=True)
+    st.plotly_chart(build_timeline_plotly(st.session_state.session_history), width="stretch")
 
     st.markdown("#### 12-Photon Telemetry & Qiskit Circuit Inspector")
     display_rows = [
         {k: v for k, v in row.items() if not k.startswith("_")}
         for row in res["telemetry"]
     ]
-    st.dataframe(pd.DataFrame(display_rows), hide_index=True, use_container_width=True)
+    st.dataframe(pd.DataFrame(display_rows), hide_index=True, width="stretch")
 
     sel_photon = st.selectbox(
         "Inspect Single-Photon Quantum Circuit",
@@ -787,9 +800,9 @@ with tab3:
             yaxis=dict(title="Measured QBER (%)", gridcolor="rgba(148,163,184,0.12)", color="#94a3b8"),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
         )
-        st.plotly_chart(fig_mc, use_container_width=True)
+        st.plotly_chart(fig_mc, width="stretch")
 
-        st.dataframe(mc_df, hide_index=True, use_container_width=True)
+        st.dataframe(mc_df, hide_index=True, width="stretch")
         st.download_button(
             "Download Monte Carlo CSV",
             data=mc_df.to_csv(index=False).encode("utf-8"),
@@ -820,7 +833,7 @@ with tab4:
                     "Status": "PASS" if passed else "FAIL",
                 }
             )
-        st.dataframe(pd.DataFrame(results), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(results), hide_index=True, width="stretch")
 
         eve_grid = [0, 25, 50, 75, 100]
         depol_grid = [0.0, 1.0, 2.0, 4.0, 6.0]
@@ -861,13 +874,13 @@ with tab4:
             xaxis=dict(title="Eve Interception Rate", color="#cbd5e1"),
             yaxis=dict(title="QPU Depolarizing Noise", color="#cbd5e1"),
         )
-        st.plotly_chart(fig_hm, use_container_width=True)
+        st.plotly_chart(fig_hm, width="stretch")
 
     st.divider()
     st.subheader("Repository CLI Artifacts (`main.py` & `table_avg.py`)")
     avg_csv = "outputs/bb84_averaged_benchmarks.csv"
     if os.path.exists(avg_csv):
-        st.dataframe(pd.read_csv(avg_csv), hide_index=True, use_container_width=True)
+        st.dataframe(pd.read_csv(avg_csv), hide_index=True, width="stretch")
     else:
         st.info("Run `python table_avg.py` to generate `outputs/bb84_averaged_benchmarks.csv`.")
 
