@@ -4,7 +4,8 @@
 
 **Adversarial Quantum Key Distribution (QKD) Telemetry, Shor–Preskill 11.00% Intrusion Radar & One-Time Pad Security Operations Center**
 
-[![Live Python SOC (Streamlit)](https://img.shields.io/badge/Live%20Python%20SOC-Streamlit%20Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://q-shield-bb84-qkd-soc-a7wfgiev4xeivcy77ecqnc.streamlit.app/)
+[![Python SOC (Streamlit Local)](https://img.shields.io/badge/Python%20SOC-Streamlit%20Local%20%2F%20Codespaces-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](#run-streamlit-locally)
+[![Live Python SOC (Streamlit on Render)](https://img.shields.io/badge/Live%20Python%20SOC-Streamlit%20(Render)-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://q-shield-streamlit-soc.onrender.com/)
 [![Run main.py in Colab](https://img.shields.io/badge/Run%20main.py-Google%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=black)](https://colab.research.google.com/github/Tracer7R4C3R/q-shield-bb84-qkd-soc/blob/main/Q_SHIELD_CLI_Runner.ipynb)
 [![Open in Codespaces](https://img.shields.io/badge/Cloud%20IDE-GitHub%20Codespaces-181717?style=for-the-badge&logo=github&logoColor=white)](https://codespaces.new/Tracer7R4C3R/q-shield-bb84-qkd-soc)
 [![Bonus React SOC](https://img.shields.io/badge/Extra%20Web%20SOC-Vercel%20React-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://q-shield-bb84-qkd-soc.vercel.app/)
@@ -16,7 +17,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
 [![Internship](https://img.shields.io/badge/1M1B-Quantum%20Computing%20Internship-f59e0b?style=for-the-badge)](#author--academic-credentials)
 
-**[Launch Live Python SOC (Streamlit)](https://q-shield-bb84-qkd-soc-a7wfgiev4xeivcy77ecqnc.streamlit.app/)** • **[Launch Extra React SOC (Vercel)](https://q-shield-bb84-qkd-soc.vercel.app/)** • [Architecture](#system-architecture--deployment-topology) • [Threat Model](#cryptographic-threat-model--security-bounds) • [Previews](#web-app-interface-preview) • [Benchmarks](#benchmark-results) • [Setup](#local-setup--reproducibility) • [Structure](#project-structure)
+**[Run Python SOC (Streamlit Local)](#run-streamlit-locally)** • **[Launch Live Python SOC (Streamlit — Render)](https://q-shield-streamlit-soc.onrender.com/)** • **[Launch Extra React SOC (Vercel)](https://q-shield-bb84-qkd-soc.vercel.app/)** • [Architecture](#system-architecture--deployment-topology) • [Threat Model](#cryptographic-threat-model--security-bounds) • [Previews](#web-app-interface-preview) • [Benchmarks](#benchmark-results) • [Setup](#local-setup--reproducibility) • [Structure](#project-structure)
 
 </div>
 
@@ -26,7 +27,7 @@
 > **EVALUATOR NOTE — PYTHON CORE IMPLEMENTATION & BONUS REACT WEB APP**
 >
 > Per the evaluation requirement to implement the project in **Python**, the complete BB84 Quantum Key Distribution engine, QPU noise modeling, Shor–Preskill auditing, and benchmarking are **100% implemented in Python (`Qiskit SDK v2.x`)** via:
-> - **Pure-Python Interactive Dashboard (`streamlit_app.py`):** Live at **[q-shield-bb84-qkd-soc.streamlit.app](https://q-shield-bb84-qkd-soc-a7wfgiev4xeivcy77ecqnc.streamlit.app/)** (interactive 11.00% QBER Plotly radar, presets, OTP Vault, Monte Carlo sweeps & 2D stress matrix).
+> - **Pure-Python Interactive Dashboard (`streamlit_app.py`):** Runs locally via `streamlit run streamlit_app.py` (`http://localhost:8501`) — **[Local Streamlit Launch Steps](#run-streamlit-locally)** — and is also deployed live on **Render (Docker)** at **[https://q-shield-streamlit-soc.onrender.com/](https://q-shield-streamlit-soc.onrender.com/)** or runnable inside **[GitHub Codespaces](https://codespaces.new/Tracer7R4C3R/q-shield-bb84-qkd-soc)** (interactive 11.00% QBER Plotly radar, presets, OTP Vault, Monte Carlo sweeps & 2D stress matrix).
 > - **Standalone Python CLI Scripts (`main.py` & `table_avg.py`):** Executable locally, via **[Google Colab](https://colab.research.google.com/github/Tracer7R4C3R/q-shield-bb84-qkd-soc/blob/main/Q_SHIELD_CLI_Runner.ipynb)**, or in **[GitHub Codespaces](https://codespaces.new/Tracer7R4C3R/q-shield-bb84-qkd-soc)**.
 >
 > **Extra / Bonus Engineering Deliverable:** The **React (Vite) + FastAPI Web SOC** (**[q-shield-bb84-qkd-soc.vercel.app](https://q-shield-bb84-qkd-soc.vercel.app/)**) is an **additional, optional full-stack web interface** built on top of the same Python Qiskit backend to showcase production cloud deployment and modern SOC visualization.
@@ -39,16 +40,17 @@
 
 Every photon is prepared in random conjugate bases—rectilinear ($Z$: $\vert 0 \rangle, \vert 1 \rangle$) or diagonal ($X$: $\vert + \rangle, \vert - \rangle$)—optionally intercepted by an adversary (**Eve**) via intercept–resend collapse, propagated through a configurable **Qiskit Aer `NoiseModel`** (depolarizing + readout error channels), and measured on `AerSimulator` (`shots=1` per qubit). Both the **Streamlit Python SOC** and the **Extra React Web SOC** automatically enforce the **Shor–Preskill 11.00% QBER security bound**, unlocking a verified **One-Time Pad (OTP) Vault** when the channel is secure or aborting key distribution with a breach alert when compromised.
 
-> **Direct Evaluator Portal (Live Python SOC — Streamlit):** **[https://q-shield-bb84-qkd-soc-a7wfgiev4xeivcy77ecqnc.streamlit.app/](https://q-shield-bb84-qkd-soc-a7wfgiev4xeivcy77ecqnc.streamlit.app/)**  
+> **Pure-Python Interactive SOC (Streamlit — Local / Codespaces):** Run `streamlit run streamlit_app.py` → opens at `http://localhost:8501` (**[Launch Steps](#run-streamlit-locally)**)  
+> **Direct Evaluator Portal (Live Python SOC — Streamlit on Render):** **[https://q-shield-streamlit-soc.onrender.com/](https://q-shield-streamlit-soc.onrender.com/)**  
 > **Direct Evaluator Portal (Live Web App — Bonus React SOC):** **[https://q-shield-bb84-qkd-soc.vercel.app/](https://q-shield-bb84-qkd-soc.vercel.app/)**  
 > **Live API Health Probe:** **[https://q-shield-bb84-qkd-soc.onrender.com/api/health](https://q-shield-bb84-qkd-soc.onrender.com/api/health)**  
 > **1-Click Python CLI Runner (`main.py` & `table_avg.py`):** **[Open in Google Colab](https://colab.research.google.com/github/Tracer7R4C3R/q-shield-bb84-qkd-soc/blob/main/Q_SHIELD_CLI_Runner.ipynb)**  
 >
-> *Evaluator Note:* Both Streamlit Community Cloud and Render's free tier (`0.1 CPU`, `512 MB RAM`) spin down during idle windows. On the first request, allow **~30–50 seconds** for cold-start wake-up—the React SOC status indicator automatically switches from `OFFLINE` to `LIVE`.
+> *Evaluator Note:* Render's free tier (`0.1 CPU`, `512 MB RAM`) spins down during idle windows. On the first request to the live Streamlit SOC on Render, the React SOC, or the API health probe, allow **~30–50 seconds** for cold-start wake-up—the React SOC status indicator automatically switches from `OFFLINE` to `LIVE`.
 
 | Evaluation Mode | Track | Direct Access Link / Command |
 | :--- | :---: | :--- |
-| **Live Python SOC (Streamlit)** | `Core Python` | **[https://q-shield-bb84-qkd-soc-a7wfgiev4xeivcy77ecqnc.streamlit.app/](https://q-shield-bb84-qkd-soc-a7wfgiev4xeivcy77ecqnc.streamlit.app/)** |
+| **Python Interactive SOC (Streamlit)** | `Core Python` | **[Local / Codespaces Steps](#run-streamlit-locally)** (`http://localhost:8501`) • **[Live on Render](https://q-shield-streamlit-soc.onrender.com/)** |
 | **1-Click Python CLI Notebook (`main.py` & `table_avg.py`)** | `Core Python` | **[Run in Google Colab](https://colab.research.google.com/github/Tracer7R4C3R/q-shield-bb84-qkd-soc/blob/main/Q_SHIELD_CLI_Runner.ipynb)** |
 | **Browser Cloud Terminal (Codespaces)** | `Core Python` | **[Open in GitHub Codespaces](https://codespaces.new/Tracer7R4C3R/q-shield-bb84-qkd-soc)** → `pip install -r requirements.txt && MPLBACKEND=Agg python main.py` |
 | **Live Web SOC (React + Vercel)** | `Bonus Extension` | **[https://q-shield-bb84-qkd-soc.vercel.app/](https://q-shield-bb84-qkd-soc.vercel.app/)** |
@@ -60,9 +62,10 @@ Every photon is prepared in random conjugate bases—rectilinear ($Z$: $\vert 0 
 
 ```text
 +--------------------------------------------+
-|   PRIMARY PYTHON SOC (Streamlit Cloud)     |  --> In-process IBM Qiskit SDK v2.x + AerSimulator
-|   streamlit_app.py + .streamlit/config.toml|  --> 11.00% Plotly Radar, Presets, OTP Vault & Stress Matrix
-|   q-shield-...ecqnc.streamlit.app          |
+|  PRIMARY PYTHON SOC (Streamlit Local &     |  --> In-process IBM Qiskit SDK v2.x Engine
+|  Render Docker)                            |  --> 11.00% Plotly Radar, Presets, OTP Vault & Stress Matrix
+|  streamlit_app.py + Dockerfile.streamlit   |  --> Local: http://localhost:8501 (or Codespaces)
+|  [https://q-shield-streamlit-soc.onrender.com/](https://q-shield-streamlit-soc.onrender.com/)
 +--------------------------------------------+
 
 +--------------------------------------------+       HTTPS / JSON (CORS)       +--------------------------------------------+
@@ -78,7 +81,7 @@ Every photon is prepared in random conjugate bases—rectilinear ($Z$: $\vert 0 
 | Layer | Track | Stack | Deployment Platform | Production Configuration |
 | :--- | :---: | :--- | :--- | :--- |
 | **Python CLI & Benchmarks** | `Core Python` | Python 3.10+, Qiskit SDK v2.x, Matplotlib | Local / Colab / Codespaces | `main.py` & `table_avg.py` |
-| **Python Interactive SOC** | `Core Python` | Streamlit, Plotly, Qiskit SDK v2.x, AerSimulator | Streamlit Community Cloud | Main file: `streamlit_app.py` (`.streamlit/config.toml`) |
+| **Python Interactive SOC** | `Core Python` | Streamlit, Plotly, Qiskit SDK v2.x | Local / Codespaces / Render (Docker) | `streamlit run streamlit_app.py` • **[Live on Render](https://q-shield-streamlit-soc.onrender.com/)** (`Dockerfile.streamlit`) |
 | **Bonus Frontend SOC** | `Bonus` | React, Vite, Tailwind CSS | Vercel (`web-ui`) | `VITE_API_BASE=https://q-shield-bb84-qkd-soc.onrender.com/api` |
 | **Bonus QKD Compute API** | `Bonus` | FastAPI, Qiskit SDK v2.x, AerSimulator | Render (root `.`) | `uvicorn api_server:app --host 0.0.0.0 --port $PORT` |
 | **Health & Origin Security** | `Bonus` | FastAPI JSON Probe + `CORSMiddleware` | Render | `/api/health` • `CORS_ORIGINS=https://q-shield-bb84-qkd-soc.vercel.app` |
@@ -199,12 +202,17 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 2. Core Python — Run Streamlit Python SOC (`streamlit_app.py`)
+<a id="run-streamlit-locally"></a>
+### 2. Core Python — Run Streamlit Python SOC (`streamlit_app.py`) Locally & Live on Render
 
-```powershell
-# With .venv active
-streamlit run streamlit_app.py
-```
+1. Ensure your Python virtual environment is active (`.venv`), then launch Streamlit locally:
+   ```powershell
+   streamlit run streamlit_app.py
+   ```
+2. Open **`http://localhost:8501`** in your browser to access the dark **Q-SHIELD // BB84 QKD SOC** dashboard (Streamlit also prints a local LAN `Network URL` for devices on the same Wi-Fi network).
+3. **Live Cloud Version (Any Network, Zero Setup):** Open **[https://q-shield-streamlit-soc.onrender.com/](https://q-shield-streamlit-soc.onrender.com/)** directly in any browser.
+4. **Browser-Only IDE Alternative (GitHub Codespaces):** Open **[GitHub Codespaces](https://codespaces.new/Tracer7R4C3R/q-shield-bb84-qkd-soc)**, run `pip install -r requirements.txt && streamlit run streamlit_app.py`, and click **Open in Browser** when port `8501` forwards automatically.
+5. Press `Ctrl + C` in the terminal to stop the local Streamlit server when finished.
 
 ### 3. Core Python — Run Standalone CLI & Monte Carlo Benchmarks
 
@@ -274,6 +282,8 @@ q-shield-bb84-qkd-soc/
 ├── .streamlit/
 │   └── config.toml                      # Dark SOC cockpit theme for Streamlit
 ├── streamlit_app.py                     # [CORE PYTHON] Interactive Streamlit + Plotly QKD SOC
+├── Dockerfile.streamlit                 # [CORE PYTHON] Python 3.11 Docker build for Render Streamlit SOC
+├── requirements-streamlit.txt           # [CORE PYTHON] Pinned dependencies for Streamlit Docker container
 ├── main.py                              # [CORE PYTHON] Standalone Python CLI & Matplotlib plot generator
 ├── bb84_channel.py                      # [CORE PYTHON] Qiskit BB84 circuit builder & QPU NoiseModel
 ├── eavesdropper_sim.py                  # [CORE PYTHON] BB84 session runner & intercept-resend simulation
@@ -320,7 +330,7 @@ q-shield-bb84-qkd-soc/
 ## Security Scope & Operational Notes
 
 - **Simulated Quantum Hardware:** All photon preparation, noise models, and measurements run on IBM Qiskit `AerSimulator` rather than physical single-photon detectors or fiber links.
-- **Cold-Start Behavior:** Free-tier Streamlit Community Cloud and Render hosting sleep after inactivity; initial telemetry requests wake the container before returning live data.
+- **Cold-Start Behavior:** Free-tier Render hosting sleeps after inactivity; initial requests to the live Streamlit SOC on Render, the bonus React SOC, or the API wake the container before returning live data.
 - **Public Client Configuration:** `VITE_API_BASE` is intentionally public for browser-side API routing; no private credentials or secret keys are bundled into the frontend.
 
 ---
@@ -332,6 +342,6 @@ q-shield-bb84-qkd-soc/
 - **Program:** B.Tech in Computer Science & Engineering
 - **University:** Amity University Bengaluru
 - **Track:** 1M1B Quantum Computing Internship
-- **Live Python SOC (Streamlit):** [https://q-shield-bb84-qkd-soc-a7wfgiev4xeivcy77ecqnc.streamlit.app/](https://q-shield-bb84-qkd-soc-a7wfgiev4xeivcy77ecqnc.streamlit.app/)
+- **Python Interactive SOC (Streamlit):** Run locally via `streamlit run streamlit_app.py` ([Launch Guide](#run-streamlit-locally)) | **Live on Render:** [https://q-shield-streamlit-soc.onrender.com/](https://q-shield-streamlit-soc.onrender.com/)
 - **Live Extra Web SOC (React + Vercel):** [https://q-shield-bb84-qkd-soc.vercel.app/](https://q-shield-bb84-qkd-soc.vercel.app/)
 - **GitHub:** [@Tracer7R4C3R](https://github.com/Tracer7R4C3R)
