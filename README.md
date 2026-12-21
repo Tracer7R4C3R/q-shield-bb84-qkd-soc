@@ -4,29 +4,44 @@
 
 **Adversarial Quantum Key Distribution (QKD) Telemetry, Shor–Preskill Intrusion Radar & One-Time Pad Security Operations Center**
 
-[![Live SOC](https://img.shields.io/badge/Live%20SOC-Vercel%20Production-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://q-shield-bb84-qkd-soc.vercel.app/)
+[![Live React SOC](https://img.shields.io/badge/Live%20React%20SOC-Vercel%20Production-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://q-shield-bb84-qkd-soc.vercel.app/)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://q-shield-bb84-qkd-soc.streamlit.app/)
 [![Backend API](https://img.shields.io/badge/API-Render%20FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://q-shield-bb84-qkd-soc.onrender.com/api/health)
+[![Run in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Tracer7R4C3R/q-shield-bb84-qkd-soc/blob/main/Q_SHIELD_CLI_Runner.ipynb)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Tracer7R4C3R/q-shield-bb84-qkd-soc)
+
 [![Qiskit](https://img.shields.io/badge/Qiskit-SDK%20v2.x-6929C4?style=for-the-badge&logo=qiskit&logoColor=white)](https://www.ibm.com/quantum/qiskit)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![React](https://img.shields.io/badge/React-Vite%20%2B%20Tailwind-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Internship](https://img.shields.io/badge/1M1B-Quantum%20Computing%20Internship-f59e0b?style=for-the-badge)](#author--academic-credentials)
 
-**[Launch Live Evaluator SOC](https://q-shield-bb84-qkd-soc.vercel.app/)** • [Architecture](#system-architecture--deployment-topology) • [Threat Model](#cryptographic-threat-model--security-bounds) • [Web App Preview](#web-app-interface-preview) • [Benchmarks](#benchmark-results) • [Setup](#local-setup--reproducibility) • [Structure](#project-structure)
+**[Evaluator Access Hub](#evaluator-access-hub-choose-any-platform)** • [Architecture](#system-architecture--deployment-topology) • [Threat Model](#cryptographic-threat-model--security-bounds) • [Web App Preview](#web-app-interface-preview) • [Benchmarks](#benchmark-results) • [Local Setup](#local-setup--reproducibility) • [Structure](#project-structure)
 
 </div>
 
 ---
 
-## Executive Summary & Direct Evaluator Access
+## Executive Summary
 
-**Q-SHIELD** is a full-stack **BB84 Quantum Key Distribution (QKD) Security Operations Center (SOC)** engineered with **IBM Qiskit SDK v2.x (`AerSimulator`)**, **FastAPI**, and **React (Vite)** for the **1M1B Quantum Computing Internship**.
+**Q-SHIELD** is a full-stack **BB84 Quantum Key Distribution (QKD) Security Operations Center (SOC)** engineered with **IBM Qiskit SDK v2.x (`AerSimulator`)**, **FastAPI**, **React (Vite)**, and **Streamlit** for the **1M1B Quantum Computing Internship**.
 
-Every photon is prepared in random conjugate bases—rectilinear ($Z$: $\vert 0 \rangle, \vert 1 \rangle$) or diagonal ($X$: $\vert + \rangle, \vert - \rangle$)—optionally intercepted by an adversary (**Eve**) via intercept–resend collapse, propagated through a configurable **Qiskit Aer `NoiseModel`** (depolarizing + readout error channels), and measured on `AerSimulator` (`shots=1` per qubit). The SOC automatically enforces the **Shor–Preskill 11.00% QBER security bound**, unlocking a verified **One-Time Pad (OTP) Vault** when the channel is secure or aborting key distribution with an emergency siren breach alert when compromised.
+Every photon is prepared in random conjugate bases—rectilinear ($Z$: $\vert 0 \rangle, \vert 1 \rangle$) or diagonal ($X$: $\vert + \rangle, \vert - \rangle$)—optionally intercepted by an adversary (**Eve**) via intercept–resend collapse, propagated through a configurable **Qiskit Aer `NoiseModel`** (depolarizing + readout error channels), and measured on `AerSimulator` (`shots=1` per qubit). The platform automatically enforces the **Shor–Preskill 11.00% QBER security bound**, unlocking a verified **One-Time Pad (OTP) Vault** when secure or aborting key distribution with a breach alert when compromised.
 
-> **Direct Evaluator Portal (Live Web App):** **[https://q-shield-bb84-qkd-soc.vercel.app/](https://q-shield-bb84-qkd-soc.vercel.app/)**  
-> **Live API Health Probe:** **[https://q-shield-bb84-qkd-soc.onrender.com/api/health](https://q-shield-bb84-qkd-soc.onrender.com/api/health)**  
->
-> *Evaluator Note:* The Qiskit/FastAPI backend runs on Render's free tier (`0.1 CPU`, `512 MB RAM`) and spins down during idle windows. On the first request, allow **~30–50 seconds** for cold-start wake-up—the status indicator will automatically switch from `OFFLINE` to `LIVE`.
+---
+
+## Evaluator Access Hub (Choose Any Platform)
+
+Evaluators can inspect and run **Q-SHIELD** using whichever workflow is most convenient—no local installation required for the top four options:
+
+| Evaluation Mode | Access Link / Command | Best For |
+| :--- | :--- | :--- |
+| **1. Live React SOC (Vercel + Render)** | **[Launch Q-SHIELD Live SOC](https://q-shield-bb84-qkd-soc.vercel.app/)** | Full interactive SOC cockpit, siren QBER radar, Bloch inspector, OTP Vault & Evaluator Guide |
+| **2. Live Python Dashboard (Streamlit)** | **[Launch Streamlit SOC](https://q-shield-bb84-qkd-soc.streamlit.app/)** or `streamlit run streamlit_app.py` | Pure-Python Qiskit UI running BB84 radar, OTP Vault, live Monte Carlo sweeps & `outputs/` artifacts |
+| **3. One-Click Notebook (Google Colab)** | **[Run `main.py` & `table_avg.py` in Colab](https://colab.research.google.com/github/Tracer7R4C3R/q-shield-bb84-qkd-soc/blob/main/Q_SHIELD_CLI_Runner.ipynb)** | Executing both Python CLI scripts in browser with inline circuit plots & CSV tables |
+| **4. Cloud Terminal (GitHub Codespaces)** | **[Open in Codespaces](https://codespaces.new/Tracer7R4C3R/q-shield-bb84-qkd-soc)** → `pip install -r requirements.txt && MPLBACKEND=Agg python main.py` | Full VS Code environment in the browser |
+| **5. Live Backend Health Probe** | **[Check Render API Health](https://q-shield-bb84-qkd-soc.onrender.com/api/health)** | Verifying live Qiskit v2.x FastAPI container status |
+
+> *Cold-Start Note:* The Render free-tier backend (`0.1 CPU`, `512 MB RAM`) suspends when idle. On the first Vercel SOC request, allow **~30–50 seconds** for the badge to transition from `OFFLINE` to `LIVE`.
 
 ---
 
@@ -41,13 +56,18 @@ Every photon is prepared in random conjugate bases—rectilinear ($Z$: $\vert 0 
 |  - Intrusion Radar, OTP Vault,             |  to Vercel production origin    |  - /api/sweep, /api/benchmarks             |
 |    Monte Carlo & Evaluator Guide           |                                 |  - IBM Qiskit SDK v2.x + AerSimulator      |
 +--------------------------------------------+                                 +--------------------------------------------+
+
++--------------------------------------------+
+|       Streamlit Python SOC App             |  --> Direct in-process Qiskit SDK v2.x + AerSimulator execution
+|   streamlit_app.py (Local / Cloud)         |  --> Live QBER Radar, OTP Vault, Monte Carlo Sweep & outputs/ viewer
++--------------------------------------------+
 ```
 
 | Layer | Stack | Deployment Platform | Production Configuration |
 | :--- | :--- | :--- | :--- |
 | **Frontend SOC** | React, Vite, Tailwind CSS | Vercel (`web-ui`) | `VITE_API_BASE=https://q-shield-bb84-qkd-soc.onrender.com/api` |
 | **QKD Compute API** | FastAPI, Qiskit SDK v2.x, AerSimulator | Render (root `.`) | `uvicorn api_server:app --host 0.0.0.0 --port $PORT` |
-| **Health Monitoring** | FastAPI JSON Probe | Render | Health Check Path: `/api/health` |
+| **Python Dashboard** | Streamlit, Qiskit SDK v2.x, Matplotlib | Streamlit Community Cloud | Main file: `streamlit_app.py` |
 | **Origin Security** | FastAPI `CORSMiddleware` | Render | `CORS_ORIGINS=https://q-shield-bb84-qkd-soc.vercel.app` |
 
 ---
@@ -73,13 +93,12 @@ Every photon is prepared in random conjugate bases—rectilinear ($Z$: $\vert 0 
 - **Configurable Adversary & Noise Channels:** Continuous $p_{\text{eve}} \in [0\%, 100\%]$ control combined with toggleable QPU depolarizing and readout noise models.
 - **Automated Security Analytics:** Real-time calculation of QBER, sifted key yield, secret key capacity, and finite-key detection confidence.
 
-### Interactive SOC Dashboard (`React + FastAPI`)
+### Interactive SOC Dashboards (`React + FastAPI` & `Streamlit`)
 - **1M1B Evaluation Cover & Evaluator Guide:** Built-in showcase landing page with an interactive **Evaluator Guide** modal containing equations, handbook benchmarks, rubric jump links, and printable PDF report generation.
 - **01 · BB84 Channel:** Cockpit-style **QBER Intrusion Radar** with animated breach sirens, 12-photon telemetry inspector (Bloch sphere & Qiskit circuit view), BB84 Time Machine stepper, Baseline A/B comparator, and live SOC audit log.
 - **02 · OTP Vault:** Verified XOR One-Time Pad encryption/decryption powered by the sifted BB84 key—locks automatically whenever QBER breaches 11%.
 - **03 · Monte Carlo Analytics:** Multi-trial sweeps ($N \in \{256, 512, 1024\}$) plotting Mean QBER $\pm 1\sigma$ confidence bands, empirical alarm detection curves vs. $p_{\text{eve}}$, 20-trial averaged benchmarks, and CSV export.
-- **04 · Verification & Physics Lab:** Automated pass/fail security assertions, 2D noise-vs-attack stress matrix, and optical fiber link physics lab.
-- **Global Theme & Typography Studio:** 6 synchronized full-app color palettes and live `Aa · Style` typography controls synced across both views.
+- **04 · Verification & Physics Lab:** Automated pass/fail security assertions, 2D noise-vs-attack stress matrix, and optical fiber link diagnostics.
 
 ---
 
@@ -98,9 +117,12 @@ Every photon is prepared in random conjugate bases—rectilinear ($Z$: $\vert 0 
 ## Python CLI (`main.py`) Quantum Plots & Circuits
 
 Running `python main.py` generates reproducible Qiskit circuit diagrams, QBER sweep curves, scenario comparison charts, and raw CSV experiment logs directly into `outputs/`:
+
+[![Run CLI & Benchmarks in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Tracer7R4C3R/q-shield-bb84-qkd-soc/blob/main/Q_SHIELD_CLI_Runner.ipynb)
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Tracer7R4C3R/q-shield-bb84-qkd-soc)
 
-> **Run in Codespaces Terminal:** `pip install -r requirements.txt && MPLBACKEND=Agg python main.py`
+> **Run in Codespaces Terminal (Bash):** `pip install -r requirements.txt && MPLBACKEND=Agg python main.py`
+
 ### BB84 Qiskit Quantum Circuits
 ![BB84 Qiskit Circuits](outputs/bb84_circuits.png)
 
@@ -133,10 +155,10 @@ Multi-trial Monte Carlo benchmarks ($N = 512$ raw photons/trial, 25% check-bit a
 
 ### Prerequisites
 - **Python 3.10+**
-- **Node.js 18+ & npm** (required only for local frontend builds)
+- **Node.js 18+ & npm** (required only for local React frontend builds)
 - **Git**
 
-### 1. Clone Repository & Install Backend Dependencies
+### 1. Clone Repository & Install Python Dependencies
 
 ```bash
 git clone [https://github.com/Tracer7R4C3R/q-shield-bb84-qkd-soc.git](https://github.com/Tracer7R4C3R/q-shield-bb84-qkd-soc.git)
@@ -159,7 +181,14 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 2. Run Standalone Python CLI & Monte Carlo Benchmarks
+### 2. Option A — Run Streamlit Python SOC (`streamlit_app.py`)
+
+```powershell
+# Ensure .venv is active
+streamlit run streamlit_app.py
+```
+
+### 3. Option B — Run Standalone Python CLI & Monte Carlo Benchmarks
 
 ```powershell
 # Regenerate Qiskit circuits, sweep curves, and experiment logs in outputs/
@@ -169,9 +198,9 @@ python main.py
 python table_avg.py
 ```
 
-### 3. Run Full-Stack Services Locally
+### 4. Option C — Run Full-Stack React + FastAPI SOC Locally
 
-Start the backend API and the React Vite frontend in separate terminals:
+Start the backend API and React Vite frontend in separate terminals:
 
 ```powershell
 # Terminal 1 — FastAPI Qiskit Engine
@@ -186,9 +215,7 @@ npm install
 npm run dev
 ```
 
-For production builds, configure `VITE_API_BASE` to point to your deployed `/api` endpoint and run `npm run build` inside `web-ui/`.
-
-### SOC Keyboard Shortcuts
+### React SOC Keyboard Shortcuts
 - **`0`** — Return to 1M1B Showcase Cover
 - **`1` – `5`** — Instant Handbook Scenario Presets
 - **`Ctrl + K`** — Open Command Palette
@@ -201,8 +228,6 @@ For production builds, configure `VITE_API_BASE` to point to your deployed `/api
 
 ## Production Verification & Smoke Tests
 
-Verify the live Render backend and Vercel CORS configuration from PowerShell:
-
 ```powershell
 # 1. Verify live Qiskit backend health
 curl.exe -s "[https://q-shield-bb84-qkd-soc.onrender.com/api/health](https://q-shield-bb84-qkd-soc.onrender.com/api/health)"
@@ -214,20 +239,22 @@ curl.exe -i -X OPTIONS "[https://q-shield-bb84-qkd-soc.onrender.com/api/simulate
   -H "Access-Control-Request-Headers: content-type"
 ```
 
-Expected verification: `/api/health` returns `{"status":"online","engine":"Qiskit SDK v2.x + AerSimulator"}` and the preflight response includes `Access-Control-Allow-Origin: https://q-shield-bb84-qkd-soc.vercel.app`.
-
 ---
 
 ## Project Structure
 
 ```text
 q-shield-bb84-qkd-soc/
+├── streamlit_app.py                     # Standalone Streamlit Python SOC dashboard
+├── Q_SHIELD_CLI_Runner.ipynb            # 1-click Google Colab CLI & benchmark verifier
 ├── main.py                              # Standalone Python CLI & Matplotlib plot generator
 ├── bb84_channel.py                      # Qiskit BB84 circuit builder & QPU NoiseModel
 ├── eavesdropper_sim.py                  # BB84 session runner & intercept-resend simulation
+├── sifting_auditor.py                   # Basis sifting & QBER auditing module
 ├── table_avg.py                         # 30-trial Monte Carlo benchmark & CSV exporter
 ├── api_server.py                        # FastAPI REST backend serving live Qiskit telemetry
-├── requirements.txt                     # Python dependencies
+├── requirements.txt                     # Python dependencies (Qiskit, FastAPI, Streamlit)
+├── LICENSE                              # MIT License
 ├── .gitignore                           # Excludes .venv, .agents, .claude, node_modules & dist
 ├── outputs/                             # Generated plots, CSV logs & web app screenshots
 │   ├── 01-showcase-cover.png
@@ -265,7 +292,7 @@ q-shield-bb84-qkd-soc/
 ## Security Scope & Operational Notes
 
 - **Simulated Quantum Hardware:** All photon preparation, noise models, and measurements run on IBM Qiskit `AerSimulator` rather than physical single-photon detectors or fiber links.
-- **Cold-Start Behavior:** Free-tier Render hosting sleeps after inactivity; initial telemetry requests wake the container before returning live data.
+- **Cold-Start Behavior:** Free-tier Render and Streamlit Community Cloud instances sleep after inactivity; initial requests wake the container before serving live data.
 - **Public Client Configuration:** `VITE_API_BASE` is intentionally public for browser-side API routing; no private credentials or secret keys are bundled into the frontend.
 
 ---
@@ -277,5 +304,6 @@ q-shield-bb84-qkd-soc/
 - **Program:** B.Tech in Computer Science & Engineering
 - **University:** Amity University Bengaluru
 - **Track:** 1M1B Quantum Computing Internship
-- **Live SOC:** [https://q-shield-bb84-qkd-soc.vercel.app/](https://q-shield-bb84-qkd-soc.vercel.app/)
+- **Live React SOC:** [https://q-shield-bb84-qkd-soc.vercel.app/](https://q-shield-bb84-qkd-soc.vercel.app/)
+- **Live Streamlit SOC:** [https://q-shield-bb84-qkd-soc.streamlit.app/](https://q-shield-bb84-qkd-soc.streamlit.app/)
 - **GitHub:** [@Tracer7R4C3R](https://github.com/Tracer7R4C3R)
